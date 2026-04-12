@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迪卡侬</title>
+    <style>
+        body {
+            position: relative;
+            width: 1690px;
+            cursor: pointer;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 1610px;
+            height: 88px;
+            padding: 0 40px 0 40px;
+            background-color: #fff;
+            z-index: 10;
+        }
+
+        .logo {
+            display: inline-block;
+            padding: 0 38px 0 0;
+            height: 88px;
+            line-height: 88px;
+            vertical-align: middle;
+        }
+
+        .intro {
+            display: inline-block;
+            padding: 0;
+            padding: 36px 38px 36px 0;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .intro:hover {
+            color: rgb(54, 67, 186);
+        }
+
+        @font-face {
+            font-family: 'icomoon';
+            src: url('fonts/icomoon.eot?69432e');
+            src: url('fonts/icomoon.eot?69432e#iefix') format('embedded-opentype'),
+                url('fonts/icomoon.ttf?69432e') format('truetype'),
+                url('fonts/icomoon.woff?69432e') format('woff'),
+                url('fonts/icomoon.svg?69432e#icomoon') format('svg');
+            font-weight: normal;
+            font-style: normal;
+            font-display: block;
+        }
+
+        .user {
+            font-size: 14px;
+            float: right;
+            margin: 33px 16px;
+            font-family: icomoon;
+        }
+
+        .search {
+            height: 88px;
+            line-height: 88px;
+        }
+
+        .search-box {
+            float: right;
+            width: 223px;
+            height: 46px;
+            margin: 21px 10px 21px 0;
+            vertical-align: middle;
+            background-color: rgb(245, 244, 245);
+            border-radius: 23px;
+            font-family: icomoon;
+            color: black;
+            border: 0;
+            line-height: 46px;
+            padding-left: 13px;
+        }
+
+        .search-text {
+            color: rgb(179, 186, 205);
+            margin-left: 10px;
+        }
+
+        .product-display {
+            position: relative;
+            background-color: aquamarine;
+            height: 708px;
+            width: 100%;
+        }
+
+        .pageup {
+            position: absolute;
+            top: 50%;
+            margin-top: -24px;
+            margin-left: 20px;
+            height: 48px;
+            width: 33px;
+            border-radius: 24px;
+            background-color: white;
+            font-family: icomoon;
+            color: black;
+            line-height: 48px;
+            padding-left: 15px;
+        }
+
+        .pageup:hover {
+            background-color: rgb(237, 235, 249);
+        }
+
+        .pagedown {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            margin-top: -24px;
+            margin-right: 20px;
+            height: 48px;
+            width: 33px;
+            border-radius: 24px;
+            background-color: white;
+            font-family: icomoon;
+            color: black;
+            line-height: 48px;
+            padding-left: 15px;
+        }
+
+        .pagedown:hover {
+            background-color: rgb(237, 235, 249);
+        }
+
+        .sports {
+            margin-top: 180px;
+            margin-left: 100px;
+            height: 490px;
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 48px;
+        }
+
+        .product-sort {
+            display: inline-block;
+            height: 118px;
+            width: 330px;
+            margin: 10px;
+        }
+
+        .para-box {
+            display: inline-block;
+            position: relative;
+            height: 118px;
+            width: 330px;
+            margin: 10px 15px;
+            overflow: visible;
+        }
+
+        .parallelogram::before {
+            content: "";
+            left: 0px;
+            position: absolute;
+            height: 96px;
+            width: 300px;
+            margin-top: 10px;
+            background-color: rgb(247, 248, 249);
+            transform: skew(-10deg);
+            z-index: 0;
+        }
+
+        .sp-img {
+            position: relative;
+            float: left;
+            margin-top: -30px;
+            margin-right: 10px;
+            font-size: 30px;
+            z-index: 1;
+        }
+
+        .sp-text {
+            display: inline-block;
+            position: relative;
+            line-height: 118px;
+            font-size: 18px;
+            z-index: 1;
+        }
+
+        .about {
+            position: relative;
+            height: 458px;
+            margin-top: 180px;
+            margin-left: 100px;
+            font-size: 40px;
+            font-weight: 500;
+        }
+
+        .introduce {
+            margin-right: 15px;
+        }
+
+        .seasonal {
+            position: relative;
+            height: 1000px;
+            margin-top: 180px;
+            font-size: 40px;
+            font-weight: 500;
+        }
+
+        .sea-text {
+            margin-left: 100px;
+        }
+
+        .sorts {
+            font-size: 14px;
+            float: right;
+            margin: 33px 16px;
+            color: rgb(99, 99, 99);
+        }
+
+        .sorts:hover {
+            color: rgb(54, 67, 186);
+        }
+
+        .sea-bg {
+            position: absolute;
+            z-index: -1;
+            width: 1690px;
+            margin-top: 60px;
+        }
+
+        .slogan {
+            position: absolute;
+            top: 300px;
+            left: 50%;
+            margin-left: -165px;
+            color: #fff;
+        }
+
+        .see-more {
+            position: absolute;
+            top: 380px;
+            left: 50%;
+            margin-left: -125px;
+            width: 140px;
+            height: 56px;
+            border-radius: 28px;
+            line-height: 56px;
+            font-size: 20px;
+            color: #fff;
+            background-color: rgb(54, 67, 186);
+            padding-left: 50px;
+        }
+
+        .see-more:hover {
+            background-color: rgb(50, 56, 148);
+        }
+
+        .bike {
+            position: absolute;
+            display: inline-block;
+            bottom: 0;
+            height: 325px;
+            width: 280px;
+
+        }
+
+        .bike-pic {
+            width: 280px;
+        }
+
+        .bike-text {}
+
+        .item1 {
+            color: rgb(97, 97, 97);
+        }
+
+        .item2 {}
+
+        .price {
+            font-weight: 800;
+        }
+
+        .cart {
+            width: 48px;
+            height: 48px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <span class="logo">
+            <img src="img/index/a_logo.png" alt="a_logo" height="28px">
+        </span>
+        <span class="intro">运动分类</span>
+        <span class="intro">生态设计</span>
+        <span class="intro" style="color: rgb(227, 38, 47);">特惠专区</span>
+        <span class="intro">品牌文化</span>
+        <span class="intro">会员权益</span>
+
+        <span class="user"> 注册/登录</span>
+        <span class="user"> 购物车</span>
+        <span class="user"> 门店</span>
+
+        <span class="search">
+            <span class="search-box"><span class="search-text">搜索</span></span>
+        </span>
+    </div>
+
+    <!-- 滚动产品图 -->
+    <div class="product-display">
+        <div class="pageup"></div>
+        <div class="pagedown"></div>
+    </div>
+
+    <!-- 运动分类 -->
+    <div class="sports">
+        <p>乐享运动80+</p>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_1.png" alt="running" class="sp-img">
+                    <span class="sp-text">登山/徒步穿越</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_2.png" alt="running" class="sp-img">
+                    <span class="sp-text">越野跑</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_3.png" alt="running" class="sp-img">
+                    <span class="sp-text">跑步</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_4.png" alt="running" class="sp-img">
+                    <span class="sp-text">健身</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_5.png" alt="running" class="sp-img">
+                    <span class="sp-text">自行车</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_6.png" alt="running" class="sp-img">
+                    <span class="sp-text">儿童综合运动</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_7.png" alt="running" class="sp-img">
+                    <span class="sp-text">基础健身/普拉提</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_8.png" alt="running" class="sp-img">
+                    <span class="sp-text">羽毛球</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_9.png" alt="running" class="sp-img">
+                    <span class="sp-text">游泳</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_10.png" alt="running" class="sp-img">
+                    <span class="sp-text">儿童自行车</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <img src="img/index/part20_11.png" alt="running" class="sp-img">
+                    <span class="sp-text">足球</span>
+                </span>
+            </span>
+        </div>
+        <div class="product-sort">
+            <span>
+                <span class="para-box">
+                    <span class="parallelogram"></span>
+                    <span class="sp-text" style="margin-left: 90px;">查看所有运动</span>
+                </span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 关于迪卡侬 -->
+    <div class="about">
+        <p>关于迪卡侬</p>
+        <div>
+            <span class="introduce">
+                <img src="img/index/part31.png" alt="who are we" height="340px">
+            </span>
+            <span class="introduce">
+                <img src="img/index/part32.png" alt="who are we" height="340px">
+            </span>
+            <span class="introduce">
+                <img src="img/index/part33.png" alt="who are we" height="340px">
+            </span>
+        </div>
+    </div>
+
+    <!-- 当季品类 -->
+    <div class="seasonal">
+        <span class="sea-text">当季品类</span>
+
+        <span class="sorts" style="margin-right: 130px;">健身装备</span>
+        <span class="sorts">户外鞋袜</span>
+        <span class="sorts">冲锋衣</span>
+        <span class="sorts">通勤鞋</span>
+        <span class="sorts">青少年自行车</span>
+
+        <div>
+            <img src="img/index/part41.jpg" alt="bike" class="sea-bg">
+        </div>
+        <span class="slogan">风驰少年 一往无前</span>
+        <div class="see-more">查看更多</div>
+
+        <div class="all-bike">
+            <div class="bike">
+                <div class="bike-pic">
+                    <img src="img/index/part41_1.jpg" alt="par41_1">
+                </div>
+                <span class="bike-text">
+                    <span class="item1">
+                        <span class="item2">BTWIN</span>26寸 EXPL 900系列自行车 黑...
+                    </span>
+
+                    <span class="price">
+                        ¥1999.9
+                    </span>
+                    <span class="cart">
+                        
+                    </span>
+                </span>
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+    </div>
+
+</body>
+
+</html>
